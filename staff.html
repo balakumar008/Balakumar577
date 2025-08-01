@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Staff Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <div class="logo">Staff Dashboard</div>
+      <ul class="nav-links">
+        <li><a href="login.html" onclick="logout()">Logout</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="dashboard">
+    <h2>Manage Events</h2>
+    <div id="staffEventList"></div>
+
+    <h3>Add New Event</h3>
+    <form id="addEventForm">
+      <label for="eventName">Event Name:</label>
+      <input type="text" id="eventName" required />
+
+      <label for="eventDate">Date:</label>
+      <input type="date" id="eventDate" required />
+
+      <label for="eventLocation">Location:</label>
+      <input type="text" id="eventLocation" required />
+
+      <button type="submit" class="btn">Add Event</button>
+    </form>
+
+    <button onclick="clearRegistrations()" class="btn btn-delete">Clear All Registrations</button>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 College Event Management</p>
+  </footer>
+  <script>
+    // Role Validation
+    const role = sessionStorage.getItem("role");
+    if (!role || role !== "staff") {
+      alert("Access Denied! Please login as Staff.");
+      window.location.href = "login.html";
+    }
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>
